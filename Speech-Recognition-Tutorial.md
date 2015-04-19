@@ -4,6 +4,8 @@ This tutorial will guide you through the process to create a basic app where spe
 
 Let's build an Android app step by step. The app will do the following:
 
+SHOW A PICTURE WITH THE CAMERA PREVIEW AND A TOAST MESSAGE SAYING" YOU SAID TAKE PICTURE"
+
 1. Show a camera preview image
 2. Wait for a user to say a predefined keyword. The keyword will be recognized by the PocketSphinx Speech Recognition API.
 3. If the keyword is recognized, the Google Speech Recognition API will capture the user’s voice command.
@@ -15,6 +17,8 @@ To do this, we can organize the different components into the following objects:
 1. Pocket Sphinx Client - An on-device Speech Recognition API, it will trigger the Google Speech API
 2. Google Speech Api - A cloud-based Speech Recognition. It will be triggered by Pocket Sphinx.
 3. Camera Client - Responsible to manage the phone camera: open up a preview and take pictures.
+
+POST PICTURE HERE WITH A DIAGRAM OF THE OVERALL APP ARCHITECTURE
 
 The full source code for this app can be [downloaded here](https://github.com/manask88/) CORRECT THE URL LATER for review as well.
 
@@ -229,6 +233,8 @@ public class MainActivity extends ActionBarActivity {
 
 Execute your app, say "ok camera". You should get a Toast message.
 
+SHOW A PICTURE HERE WITH THE APP SHOWING A TOAST MESSAGE THAT SAYS "YOU SAID OK CAMERA"
+
 
 ##Google Speech API Setup
 Now that Pocket Sphinx is up and running we need to integrate the Google Speech API as well. In the SpeechRecognizer java class write the following code:
@@ -366,7 +372,7 @@ protected class GoogleRecognitionListener implements
 
 ##Integrate Pocket Sphinx and Google Speech API
 
-Now, both Speech Recognition API has been set up and their listeners have been created as well. Pocket Sphinx starts listening for the user's speech as soon as the app is initialized. The Google Speech API needs to start listening as soon as the user says the keyword. In addition, after Write the following code in the SpeechRecognizerManager:
+Now, both Speech Recognition API have been set up and their listeners have been created as well. Pocket Sphinx starts listening for the user's speech as soon as the app is initialized. The Google Speech API needs to start listening as soon as the user says the keyword. Write the following code in the SpeechRecognizerManager:
 
 ```java
 
@@ -392,6 +398,10 @@ Now, both Speech Recognition API has been set up and their listeners have been c
 
 
 Now, we can start the app, say "ok camera". Pocket Sphinx will trigger the Google API. After that, you can say "take picture". You should be able to see the logs in your console.
+
+
+SHOW A PICTURE WITH LOGS FROM THE CONSOLE
+
 However, you will notice that this process only works once. We need to restart PocketSphinx after it was stopped when we started the Google API. Write the following code:
 
 
@@ -504,6 +514,8 @@ The Main Activity java class should implement the SpeechReconizerManager.OnResul
 
 
 Now, if we run the app again. If we say "ok camera" and then "take picture", the camera will take a picture!
+
+SHOW A PICTURE WITH A TOAST MESSAGE SHOWING "YOU SAID TAKE PICTURE"
 
 Congratulations!. You were able to create your first voice enabled app!. Now, add more cool features such as change the front to back camera, or close the app.
 
