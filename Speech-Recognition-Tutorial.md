@@ -361,6 +361,101 @@ However, you will notice that this process only works once. We need to restart P
 }
 ```
 
+##Bringing it together
+
+Currently, both recognizers are working. The keyword is recognized and after that, a voice command can be said. Now, we need the app to act upon those commands. Create a OnResultListener java interface:
+
+```java
+    public interface OnResultListener
+    {
+        public void OnResult(ArrayList<String> commands);
+    }
+
+```
+
+
+Add the following code to the SpeechRecognizer Manager:
+```java
+
+
+public class SpeechReconizerManager {
+//...
+    private OnResultListener mOnResultListener;
+
+//...
+
+ protected class GoogleRecognitionListener implements
+            android.speech.RecognitionListener {
+     //...
+     @Override
+        public void onResults(Bundle partialResults) {
+            if ((partialResults != null)
+                    && partialResults
+                    .containsKey(android.speech.SpeechRecognizer.RESULTS_RECOGNITION)) {
+                ArrayList<String> heard = partialResults
+                        .getStringArrayList(android.speech.SpeechRecognizer.RESULTS_RECOGNITION);
+                float[] scores = partialResults
+                        .getFloatArray(android.speech.SpeechRecognizer.CONFIDENCE_SCORES);
+
+                for (int i = 0; i < heard.size(); i++) {
+                    Log.d(TAG, "onResultsheard:" + heard.get(i)
+                            + " confidence:" + scores[i]);
+
+                }
+
+                //sends list of workds to mOnResultListener
+                if (mOnResultListener!=null){
+                mOnResultListener.OnResult(heard);
+                }
+
+            }
+
+            pocketSphinxRecognizer.startListening(KWS_SEARCH);
+
+
+     }
+     //...
+
+ public void setOnResultListner(OnResultListener onResultListener){
+        mOnResultListener=onResultListener;
+    }
+
+
+}
+```
+
+
+The Main Activity java class should implement the SpeechReconizerManager.OnResultListener listener and write the folling code in the same class as well:
+
+```java
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+    //...this should be inserted after SpeechReconizerManager class has been instantiated
+    speechReconizerManager.setOnResultListner(this);
+    //...
+
+
+       @Override
+    public void OnResult(ArrayList<String> commands) {
+
+        for(String command:commands)
+        {
+            if (command.equals("take picture")){
+                mCamera.takePicture(null, null, mPicture);
+                return;
+            }
+
+        }
+    }
+}
+
+```
+
+
+Now, if we run the app again. If we say "ok camera" and then "take picture", the camera will take a picture!
+
+Congratulations!. You were able to create your first voice enabled app!. Now, add more cool features such as change the front to back camera, or close the app.
 
 
 
