@@ -38,34 +38,36 @@ public class SpeechReconizerManager  {
 
         initPockerSphinx();
 }
-    private void initPockerSphinx(){
+        private void initPockerSphinx(){
 
         new AsyncTask<Void, Void, Exception>() {
             @Override
             protected Exception doInBackground(Void... params) {
                 try {
                     Assets assets = new Assets(context);
+
+                    //Performs the synchronization of assets in the application and external storage
                     File assetDir = assets.syncAssets();
 
-                    pocketSphinxRecognizer = defaultSetup()
-                            .setAcousticModel(new File(assetDir, "en-us-ptm"))
-                            .setDictionary(new File(assetDir, "cmudict-en-us.dict"))
+
+                    //Creates a new speech recognizer builder with default configuration
+                    SpeechRecognizerSetup speechRecognizerSetup = defaultSetup();
+
+                    speechRecognizerSetup.setAcousticModel(new File(assetDir, "en-us-ptm"));
+                    speechRecognizerSetup.setDictionary(new File(assetDir, "cmudict-en-us.dict"));
 
                                     // To disable logging of raw audio comment out this call (takes a lot of space on the device)
-                            .setRawLogDir(assetDir)
+                //    speechRecognizerSetup.setRawLogDir(assetDir)
 
-                                    // Threshold to tune for keyphrase to balance between false alarms and misses
-                            .setKeywordThreshold(1e-45f)
+                    // Threshold to tune for keyphrase to balance between false alarms and misses
+                    speechRecognizerSetup .setKeywordThreshold(1e-45f);
 
                                     // Use context-independent phonetic search, context-dependent is too slow for mobile
-                            .setBoolean("-allphone_ci", true)
+                    speechRecognizerSetup.setBoolean("-allphone_ci", true);
 
-                            .getRecognizer();
-          
-
-                    /** In your application you might not need to add all those searches.
-                     * They are added here for demonstration. You can leave just one.
-                     */
+                    //Creates a new SpeechRecognizer object based on previous set up.
+                    pocketSphinxRecognizer=speechRecognizerSetup.getRecognizer();
+                    pocketSphinxRecognizer.addListener(new PocketSphinxRecognitionListener());
 
                     // Create keyword-activation search.
                     pocketSphinxRecognizer.addKeyphraseSearch(KWS_SEARCH, KEYPHRASE);
@@ -79,8 +81,6 @@ public class SpeechReconizerManager  {
             protected void onPostExecute(Exception result) {
                 if (result != null) {
                     Toast.makeText(context,"Failed to init pocketSphinxRecognizer ",Toast.LENGTH_SHORT).show();
-                    Log.e(TAG,"Failed to init pocketSphinxRecognizer " + result);
-
                 } else {
                     switchSearch(KWS_SEARCH);
                 }
