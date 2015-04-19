@@ -33,11 +33,11 @@ public class SpeechReconizerManager  {
     protected AudioManager mAudioManager;
     protected Intent mSpeechRecognizerIntent;
     protected android.speech.SpeechRecognizer googleSpeechRecognizer;
-    private Context context;
+    private Context mContext;
 
 
     public SpeechReconizerManager(Context context){
-        this.context=context;
+        this.mContext=context;
 
         initPockerSphinx();
 }
@@ -82,7 +82,7 @@ public class SpeechReconizerManager  {
             @Override
             protected void onPostExecute(Exception result) {
                 if (result != null) {
-                    Toast.makeText(context,"Failed to init pocketSphinxRecognizer ",Toast.LENGTH_SHORT).show();
+                    Toast.makeText(mContext,"Failed to init pocketSphinxRecognizer ",Toast.LENGTH_SHORT).show();
                 } else {
                     switchSearch(KWS_SEARCH);
                 }
@@ -125,7 +125,7 @@ protected class PocketSphinxRecognitionListener implements edu.cmu.pocketsphinx.
 
             String text = hypothesis.getHypstr();
             if (text.equals(KEYPHRASE)) {
-                Toast.makeText(context,"You said:"+text,Toast.LENGTH_SHORT).show();
+                Toast.makeText(mContext,"You said:"+text,Toast.LENGTH_SHORT).show();
 
                 switchSearch(KWS_SEARCH)
             }
@@ -176,3 +176,191 @@ public class MainActivity extends ActionBarActivity {
     }
 }
 ```
+
+Execute your app, say "ok camera". You should get a Toast message.
+
+
+##Google Speech API Setup
+Now that Pocket Sphinx is up and running we need to integrate the Google Speech API as well. In the SpeechRecognizer java class write the following code:
+
+ ```java
+
+public class SpeechReconizerManager  {
+//...
+    protected android.speech.SpeechRecognizer googleSpeechRecognizer;
+
+//...
+
+   public SpeechReconizerManager(Context context){
+        //... make sure you write this line after mContext was asigned
+        initGoogleSpeechRecognizer();
+        //...
+
+    }
+
+    private void initGoogleSpeechRecognizer(){
+        mAudioManager = (AudioManager) mContext
+                .getSystemService(Context.AUDIO_SERVICE);
+        googleSpeechRecognizer = android.speech.SpeechRecognizer
+                .createSpeechRecognizer(mContext);
+
+        mSpeechRecognizerIntent = new Intent(
+                RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        mSpeechRecognizerIntent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,
+                RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+        mSpeechRecognizerIntent.putExtra(
+                RecognizerIntent.EXTRA_CALLING_PACKAGE,
+                mContext.getPackageName());
+
+    }
+
+
+##Google Speech API Listener
+
+Similarly to Pocket Sphinx, we will need a listener to be able to tap into the Google Speech API's events to act accordingly. Copy the following code in the SpeechRecpgnizerManager java class:
+
+```java
+
+protected class GoogleRecognitionListener implements
+            android.speech.RecognitionListener {
+
+        private final String TAG = GoogleRecognitionListener.class
+                .getSimpleName();
+
+        @Override
+        public void onBeginningOfSpeech() {
+        }
+
+        @Override
+        public void onEndOfSpeech() {
+        }
+
+        @Override
+        public void onReadyForSpeech(Bundle params) {
+        }
+
+        @Override
+        public void onRmsChanged(float rmsdB) {
+        }
+
+        @Override
+        public void onBufferReceived(byte[] buffer) {
+
+        }
+
+        @Override
+        public void onError(int error) {
+            Log.e(TAG, "onError:" + error);
+
+            if (error == android.speech.SpeechRecognizer.ERROR_SPEECH_TIMEOUT
+                    || error == android.speech.SpeechRecognizer.ERROR_NO_MATCH) {
+
+            pocketSphinxRecognizer.startListening(KWS_SEARCH);
+
+            }
+        }
+
+        @Override
+        public void onPartialResults(Bundle partialResults) {
+
+            if ((partialResults != null)
+                    && partialResults
+                    .containsKey(android.speech.SpeechRecognizer.RESULTS_RECOGNITION)) {
+                ArrayList<String> heard = partialResults
+                        .getStringArrayList(android.speech.SpeechRecognizer.RESULTS_RECOGNITION);
+                float[] scores = partialResults
+                        .getFloatArray(android.speech.SpeechRecognizer.CONFIDENCE_SCORES);
+                // receiveWhatWasHeard(heard, scores);
+
+                for (int i = 0; i < heard.size(); i++) {
+                    Log.d(TAG, "onPartialResultsheard:" + heard.get(i)
+                            + " confidence:" + scores[i]);
+
+                }
+            }
+
+        }
+        @Override
+        public void onResults(Bundle partialResults) {
+            if ((partialResults != null)
+                    && partialResults
+                    .containsKey(android.speech.SpeechRecognizer.RESULTS_RECOGNITION)) {
+                ArrayList<String> heard = partialResults
+                        .getStringArrayList(android.speech.SpeechRecognizer.RESULTS_RECOGNITION);
+                float[] scores = partialResults
+                        .getFloatArray(android.speech.SpeechRecognizer.CONFIDENCE_SCORES);
+
+                for (int i = 0; i < heard.size(); i++) {
+                    Log.d(TAG, "onResultsheard:" + heard.get(i)
+                            + " confidence:" + scores[i]);
+
+                }
+                //do something here
+            }
+            pocketSphinxRecognizer.startListening(KWS_SEARCH);
+
+
+        }
+
+        
+
+        @Override
+        public void onEvent(int eventType, Bundle params) {
+
+        }
+
+    }
+
+```
+
+
+##Integrate Pocket Sphinx and Google Speech API
+
+Now, both Speech Recognition API has been set up and their listeners have been created as well. Pocket Sphinx starts listening for the user's speech as soon as the app is initialized. The Google Speech API needs to start listening as soon as the user says the keyword. In addition, after Write the following code in the SpeechRecognizerManager:
+
+```java
+
+    protected class PocketSphinxRecognitionListener implements edu.cmu.pocketsphinx.RecognitionListener {
+
+
+     public void onPartialResult(Hypothesis hypothesis) {
+            if (hypothesis == null)
+                return;
+
+
+            String text = hypothesis.getHypstr();
+            if (text.equals(KEYPHRASE)) {
+                googleSpeechRecognizer.startListening(mSpeechRecognizerIntent);
+                pocketSphinxRecognizer.cancel();
+            }
+        }
+
+}
+
+
+```
+
+
+Now, we can start the app, say "ok camera". Pocket Sphinx will trigger the Google API. After that, you can say "take picture". You should be able to see the logs in your console.
+However, you will notice that this process only works once. We need to restart PocketSphinx after it was stopped when we started the Google API. Write the following code:
+
+
+```java
+ protected class GoogleRecognitionListener implements
+            android.speech.RecognitionListener {
+
+        @Override
+        public void onResults(Bundle partialResults) {
+ //...
+            pocketSphinxRecognizer.startListening(KWS_SEARCH);
+ //...
+
+        }
+
+
+}
+```
+
+
+
+
