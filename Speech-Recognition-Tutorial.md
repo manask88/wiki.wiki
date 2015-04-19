@@ -17,16 +17,81 @@ To do this, we can organize the different components into the following objects:
 The full source code for this app can be [downloaded here](https://github.com/codepath/android-rottentomatoes-demo) for review as well.
 
 
-## Tutorial
+```java
 
-### Get sample code from cmu pocket sphinx
+public class SpeechReconizerManager  {
 
-###Instal lirary dependencies
+    /* Named searches allow to quickly reconfigure the decoder */
+    private static final String KWS_SEARCH = "wakeup";
+    /* Keyword we are looking for to activate menu */
+    private static final String KEYPHRASE = "ok camera";
+    private SpeechRecognizer pocketSphinxRecognizer;
+    private static final String TAG = SpeechReconizerManager.class.getSimpleName();
+    protected AudioManager mAudioManager;
+    protected Intent mSpeechRecognizerIntent;
+    protected android.speech.SpeechRecognizer googleSpeechRecognizer;
+    private Context context;
 
 
-##Explore Pocket Sphinx callback methods and setup
+    public SpeechReconizerManager(Context context){
+        this.context=context;
 
-##test  b
+        initPockerSphinx();
+}
+    private void initPockerSphinx(){
 
-##explore google speech api
+        new AsyncTask<Void, Void, Exception>() {
+            @Override
+            protected Exception doInBackground(Void... params) {
+                try {
+                    Assets assets = new Assets(context);
+                    File assetDir = assets.syncAssets();
 
+                    pocketSphinxRecognizer = defaultSetup()
+                            .setAcousticModel(new File(assetDir, "en-us-ptm"))
+                            .setDictionary(new File(assetDir, "cmudict-en-us.dict"))
+
+                                    // To disable logging of raw audio comment out this call (takes a lot of space on the device)
+                            .setRawLogDir(assetDir)
+
+                                    // Threshold to tune for keyphrase to balance between false alarms and misses
+                            .setKeywordThreshold(1e-45f)
+
+                                    // Use context-independent phonetic search, context-dependent is too slow for mobile
+                            .setBoolean("-allphone_ci", true)
+
+                            .getRecognizer();
+          
+
+                    /** In your application you might not need to add all those searches.
+                     * They are added here for demonstration. You can leave just one.
+                     */
+
+                    // Create keyword-activation search.
+                    pocketSphinxRecognizer.addKeyphraseSearch(KWS_SEARCH, KEYPHRASE);
+                } catch (IOException e) {
+                    return e;
+                }
+                return null;
+            }
+
+            @Override
+            protected void onPostExecute(Exception result) {
+                if (result != null) {
+                    Toast.makeText(context,"Failed to init pocketSphinxRecognizer ",Toast.LENGTH_SHORT).show();
+                    Log.e(TAG,"Failed to init pocketSphinxRecognizer " + result);
+
+                } else {
+                    switchSearch(KWS_SEARCH);
+                }
+            }
+        }.execute();
+
+    }
+
+
+
+
+}
+
+```
