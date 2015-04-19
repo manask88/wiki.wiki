@@ -1,4 +1,4 @@
-This tutorial will guide you through the process to create a basic app where speech can be used to trigger events. In this case, we’ll build a camera app where voice can use to take pictures.
+This tutorial will guide you through the process to create a basic app where speech can be used to trigger events. In this case, we’ll build a camera app where a user can use his voice to take pictures.
 
 ## App
 
@@ -12,9 +12,9 @@ Let's build an Android app step by step. The app will do the following:
 
 To do this, we can organize the different components into the following objects:
 
-
 1. Pocket Sphinx Client - An on-device Speech Recognition API, it will trigger the Google Speech API
 2. Google Speech Api - A cloud-based Speech Recognition. It will be triggered by Pocket Sphinx.
+3. Camera Client - Responsible to manage the phone camera: open up a preview and take pictures.
 
 The full source code for this app can be [downloaded here](https://github.com/manask88/) CORRECT THE URL LATER for review as well.
 
@@ -28,9 +28,45 @@ http://developer.android.com/guide/topics/media/camera.html.
 
 Once you get the Camera source code, please open it up on Android Studio.
 
+Verify that the camera is working:
+You should be able to see a camera preview, take pictures. Pictures are in the DCMI location.
+
+##Install Library Dependencies
+
+Before we continue, we need to setup pocket sphinx android SDK to recognize the keyword.
+Get the Pocket sphinx library dependencies. Preferably get it from my repo.
+
+Copy all the files in the same locations.
+
+Once all the files have been copied in the right place.
+
+Add this code to your app grade file (the in in the app module)
+
+```gradle
+
+pocketsphinx-android-5prealpha-nolib.jar
+to libs folder
+
+dependencies {
+     compile files('libs/pocketsphinx-android-5prealpha-nolib.jar')
+
+}
+
+ant.importBuild 'assets.xml'
+preBuild.dependsOn(list, checksum)
+clean.dependsOn(clean_assets)
+
+```
+
+##Setup Microphone recording access:
+Add the proper microphone recording permissiosn to the AndroidManifest.xml within the manifest node:
+
+```xml
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
 
-
+```
+Once you add this, Pocket Sphinx will have access to the phone's microphone and will be able to record audio. Make sure that the permissions are defined before the <application>...</application> is declared.
 
 ##PocketSphinx Setup 
 Lets create a class that will manage all the Speech Recognition tasks. We will begin by setting up and created the PocketSphinx Speech Recognizer. Create a Java class called SpeechRecognizer Manage with the following code:
