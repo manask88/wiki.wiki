@@ -239,7 +239,7 @@ SHOW A PICTURE HERE WITH THE APP SHOWING A TOAST MESSAGE THAT SAYS "YOU SAID OK 
 ##Google Speech API Setup
 Now that Pocket Sphinx is up and running we need to integrate the Google Speech API as well. In the SpeechRecognizer java class write the following code:
 
- ```java
+```java
 
 public class SpeechReconizerManager  {
 //...
@@ -269,7 +269,7 @@ public class SpeechReconizerManager  {
                 mContext.getPackageName());
 
     }
-
+```
 
 ##Google Speech API Listener
 
