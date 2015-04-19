@@ -70,7 +70,7 @@ Add the proper microphone recording permissiosn to the AndroidManifest.xml withi
 
 
 ```
-Once you add this, Pocket Sphinx will have access to the phone's microphone and will be able to record audio. Make sure that the permissions are defined before the <application>...</application> is declared.
+Once you add this, Pocket Sphinx will have access to the phone's microphone and will be able to record audio. Make sure that the permissions are defined before the &lt;application&gt;...&lt;/application&gt; is declared.
 
 ##PocketSphinx Setup 
 Lets create a class that will manage all the Speech Recognition tasks. We will begin by setting up and created the PocketSphinx Speech Recognizer. Create a Java class called SpeechRecognizer Manage with the following code:
