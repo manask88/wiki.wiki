@@ -2,10 +2,7 @@ This tutorial will guide you through the process to create a basic app where spe
 
 ## App
 
-Let's build an Android app step bu step. The app
-
-
-The app will do the following:
+Let's build an Android app step by step. The app will do the following:
 
 1. Show a camera preview image
 2. Wait for a user to say a predefined keyword. The keyword will be recognized by the PocketSphinx Speech Recognition API.
@@ -16,10 +13,22 @@ The app will do the following:
 To do this, we can organize the different components into the following objects:
 
 
-1. Pocket Sphinx Client - Its a continuosly listeinging APi, it will trigger the Goolg Speech PI
-2. Google Speech Api - Triggerd by Pocker sphinx, since this is way more accurate we will be using it to recognize the commands itself
+1. Pocket Sphinx Client - An on-device Speech Recognition API, it will trigger the Google Speech API
+2. Google Speech Api - A cloud-based Speech Recognition. It will be triggered by Pocket Sphinx.
 
-The full source code for this app can be [downloaded here](https://github.com/codepath/android-rottentomatoes-demo) for review as well.
+The full source code for this app can be [downloaded here](https://github.com/manask88/) CORRECT THE URL LATER for review as well.
+
+
+## Tutorial
+
+Get the camera client source code. It can be [downloaded here](https://github.com/manask88/) CORRECT THE URL LATER
+
+Since the goal of the tutorial is not to build a camera app, but rather add speech recognition functionality on top of it, this tutorial will not discuss about how to use the Android camera API. If you are interested, please check
+http://developer.android.com/guide/topics/media/camera.html.
+
+Once you get the Camera source code, please open it up on Android Studio.
+
+
 
 
 
@@ -461,5 +470,4 @@ The Main Activity java class should implement the SpeechReconizerManager.OnResul
 Now, if we run the app again. If we say "ok camera" and then "take picture", the camera will take a picture!
 
 Congratulations!. You were able to create your first voice enabled app!. Now, add more cool features such as change the front to back camera, or close the app.
-
 
