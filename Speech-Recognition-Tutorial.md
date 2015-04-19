@@ -16,7 +16,7 @@ To do this, we can organize the different components into the following objects:
 
 The full source code for this app can be [downloaded here](https://github.com/codepath/android-rottentomatoes-demo) for review as well.
 
-
+Lets create a class that will manage all the Speech Recognition tasks. Create a Java class called SpeechRecognizer Manage with the following code:
 ```java
 
 public class SpeechReconizerManager  {
