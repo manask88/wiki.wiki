@@ -38,7 +38,7 @@ You should be able to see a camera preview, take pictures. Pictures are in the D
 ##Install Library Dependencies
 
 Before we continue, we need to setup pocket sphinx android SDK to recognize the keyword.
-Get the Pocket sphinx library dependencies. Preferably get it from my repo.
+Get the Pocket sphinx library dependencies. Preferably get it from my repo [here](https://github.com/manask88/).
 
 Copy all the files in the same locations.
 
@@ -518,4 +518,3 @@ Now, if we run the app again. If we say "ok camera" and then "take picture", the
 SHOW A PICTURE WITH A TOAST MESSAGE SHOWING "YOU SAID TAKE PICTURE"
 
 Congratulations!. You were able to create your first voice enabled app!. Now, add more cool features such as change the front to back camera, or close the app.
-
