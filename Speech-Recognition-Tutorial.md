@@ -6,6 +6,7 @@ Let's build an Android app step bu step. The app
 
 
 The app will do the following:
+
 1. Show a camera preview image
 2. Wait for a user to say a predefined keyword. The keyword will be recognized by the PocketSphinx Speech Recognition API.
 3. If the keyword is recognized, the Google Speech Recognition API will capture the user’s voice command.
