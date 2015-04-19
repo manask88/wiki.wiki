@@ -1,4 +1,4 @@
-This tutorial will guide you through the process to create a basic app where speech can be used to trigger events.
+This tutorial will guide you through the process to create a basic app where speech can be used to trigger events. In this case, we’ll build a camera app where voice can use to take pictures.
 
 ## App
 
@@ -456,6 +456,5 @@ The Main Activity java class should implement the SpeechReconizerManager.OnResul
 Now, if we run the app again. If we say "ok camera" and then "take picture", the camera will take a picture!
 
 Congratulations!. You were able to create your first voice enabled app!. Now, add more cool features such as change the front to back camera, or close the app.
-
 
 
