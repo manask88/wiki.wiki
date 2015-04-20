@@ -4,7 +4,7 @@ This tutorial will guide you through the process to create a basic app where spe
 
 Let's build an Android app step by step. The app will do the following:
 
-SHOW A PICTURE WITH THE CAMERA PREVIEW AND A TOAST MESSAGE SAYING" YOU SAID TAKE PICTURE"
+<img src="http://i.imgur.com/HLaBJhV.png" alt="Screen Demo" width="350" />
 
 1. Show a camera preview image
 2. Wait for a user to say a predefined keyword. The keyword will be recognized by the PocketSphinx Speech Recognition API.
@@ -34,6 +34,8 @@ Once you get the Camera source code, please open it up on Android Studio.
 
 Verify that the camera is working:
 You should be able to see a camera preview, take pictures. Pictures are in the DCMI location.
+
+<img src="http://i.imgur.com/xuTwgnw.png" alt="Camera Sample" width="350" />
 
 ##Install Library Dependencies
 
@@ -233,8 +235,9 @@ public class MainActivity extends ActionBarActivity {
 
 Execute your app, say "ok camera". You should get a Toast message.
 
-SHOW A PICTURE HERE WITH THE APP SHOWING A TOAST MESSAGE THAT SAYS "YOU SAID OK CAMERA"
 
+
+<img src="http://i.imgur.com/MIZ2qxX.png" alt="Camera Sample" width="350" />
 
 ##Google Speech API Setup
 Now that Pocket Sphinx is up and running we need to integrate the Google Speech API as well. In the SpeechRecognizer java class write the following code:
@@ -515,6 +518,6 @@ The Main Activity java class should implement the SpeechReconizerManager.OnResul
 
 Now, if we run the app again. If we say "ok camera" and then "take picture", the camera will take a picture!
 
-SHOW A PICTURE WITH A TOAST MESSAGE SHOWING "YOU SAID TAKE PICTURE"
+<img src="http://i.imgur.com/HLaBJhV.png" alt="Final app" width="350" />
 
 Congratulations!. You were able to create your first voice enabled app!. Now, add more cool features such as change the front to back camera, or close the app.
