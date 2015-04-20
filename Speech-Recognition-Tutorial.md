@@ -20,7 +20,7 @@ To do this, we can organize the different components into the following objects:
 
 POST PICTURE HERE WITH A DIAGRAM OF THE OVERALL APP ARCHITECTURE
 
-The full source code for this app can be [downloaded here](https://github.com/manask88/) CORRECT THE URL LATER for review as well.
+The full source code for this app can be [downloaded here](https://github.com/manask88/speechrecognitiondemoapp) for review as well.
 
 
 ## Tutorial
@@ -521,3 +521,5 @@ Now, if we run the app again. If we say "ok camera" and then "take picture", the
 <img src="http://i.imgur.com/HLaBJhV.png" alt="Final app" width="700" />
 
 Congratulations!. You were able to create your first voice enabled app!. Now, add more cool features such as change the front to back camera, or close the app.
+
+The full source code for this app can be downloaded [here](https://github.com/manask88/speechrecognitiondemoapp) for review as well.
