@@ -4,7 +4,7 @@ This tutorial will guide you through the process to create a basic app where spe
 
 Let's build an Android app step by step. The app will do the following:
 
-<img src="http://i.imgur.com/HLaBJhV.png" alt="Screen Demo" width="350" />
+<img src="http://i.imgur.com/HLaBJhV.png" alt="Screen Demo" width="700" />
 
 1. Show a camera preview image
 2. Wait for a user to say a predefined keyword. The keyword will be recognized by the PocketSphinx Speech Recognition API.
