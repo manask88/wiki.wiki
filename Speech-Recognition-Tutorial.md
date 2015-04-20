@@ -403,7 +403,7 @@ Now, both Speech Recognition API have been set up and their listeners have been 
 Now, we can start the app, say "ok camera". Pocket Sphinx will trigger the Google API. After that, you can say "take picture". You should be able to see the logs in your console.
 
 
-SHOW A PICTURE WITH LOGS FROM THE CONSOLE
+<img src="http://i.imgur.com/23R2MuC.png" alt="Logcat" width="700" />
 
 However, you will notice that this process only works once. We need to restart PocketSphinx after it was stopped when we started the Google API. Write the following code:
 
