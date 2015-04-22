@@ -25,6 +25,13 @@ The full source code for this app can be [downloaded here](https://github.com/ma
 
 ## Tutorial
 
+Some requirements before you start the tutorial:
+1. Access to a real Android device
+2. Have Android Studio installed (Instructions and source code is directed to Android Studio)
+3. Have a Unix environment (sorry Windows users, you will have to get PocketSphinx for Windows at your own risk)
+4. Have a file manager app such as [File Manager] (https://play.google.com/store/apps/details?id=com.rhmsoft.fm&hl=en) or [ES File Explorer] (https://play.google.com/store/apps/details?id=com.estrongs.android.pop&hl=en)
+
+
 Get the camera client source code. It can be [downloaded here](https://github.com/manask88/cameraexample).
 
 Since the goal of the tutorial is not to build a camera app, but rather to add speech recognition functionality on top of it, this tutorial will not discuss about how to use the Android Camera API. If you are interested in learning how to use the Android Camera API, please check
@@ -33,7 +40,7 @@ http://developer.android.com/guide/topics/media/camera.html.
 Once you get the Camera source code, please open it up on Android Studio.
 
 Verify that the camera is working:
-you should be able to see the camera preview and take pictures. Pictures are in the DCMI location.
+you should be able to see the camera preview and take pictures. You will be able to find the pictures in the DCIM/DemoApp folder
 
 <img src="http://i.imgur.com/xuTwgnw.png" alt="Camera Sample" width="700" />
 
