@@ -27,7 +27,7 @@ The full source code for this app can be [downloaded here](https://github.com/ma
 
 Get the camera client source code. It can be [downloaded here](https://github.com/manask88/cameraexample).
 
-Since the goal of the tutorial is not to build a camera app, but rather add speech recognition functionality on top of it, this tutorial will not discuss about how to use the Android camera API. If you are interested, please check
+Since the goal of the tutorial is not to build a camera app, but rather to add speech recognition functionality on top of it, this tutorial will not discuss about how to use the Android Camera API. If you are interested in learning how to use the Android Camera API, please check
 http://developer.android.com/guide/topics/media/camera.html.
 
 Once you get the Camera source code, please open it up on Android Studio.
