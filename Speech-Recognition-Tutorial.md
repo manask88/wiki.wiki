@@ -47,13 +47,13 @@ you should be able to see the camera preview and take pictures. You will be able
 
 ##Install Library Dependencies
 
-Before we continue, we need to setup Pocket Sphinx SDK to recognize the keyword.
+Before we continue, we need to install the Pocket Sphinx SDK to recognize the keyword.
 Get the Pocket Sphinx library dependencies. Preferably get it from my repo [here](https://github.com/manask88/PocketSphinx).
 
 Copy all the files in the same locations.
 
 Once all the files have been copied in the right place,
-Add this code to your app grade file (the in in the app module)
+Add this code to your grade app file (the one in the app module)
 
 ```gradle
 
