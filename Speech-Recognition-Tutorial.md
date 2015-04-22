@@ -33,7 +33,7 @@ http://developer.android.com/guide/topics/media/camera.html.
 Once you get the Camera source code, please open it up on Android Studio.
 
 Verify that the camera is working:
-You should be able to see a camera preview, take pictures. Pictures are in the DCMI location.
+you should be able to see the camera preview and take pictures. Pictures are in the DCMI location.
 
 <img src="http://i.imgur.com/xuTwgnw.png" alt="Camera Sample" width="700" />
 
