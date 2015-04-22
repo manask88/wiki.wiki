@@ -26,6 +26,7 @@ The full source code for this app can be [downloaded here](https://github.com/ma
 ## Tutorial
 
 Some requirements before you start the tutorial:
+
 1. Access to a real Android device
 2. Have Android Studio installed (Instructions and source code is directed to Android Studio)
 3. Have a Unix environment (sorry Windows users, you will have to get PocketSphinx for Windows at your own risk)
