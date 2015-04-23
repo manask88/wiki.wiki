@@ -81,50 +81,48 @@ Once you add this, Pocket Sphinx will have access to the phone's microphone and 
 Lets create a class that will manage all the Speech Recognition tasks. We will begin by setting up and created the PocketSphinx Speech Recognizer. Create a Java class called SpeechRecognizer Manage with the following code:
 ```java
 
-public class SpeechReconizerManager  {
+public class SpeechRecognizerManager {
+
 
     /* Named searches allow to quickly reconfigure the decoder */
     private static final String KWS_SEARCH = "wakeup";
     /* Keyword we are looking for to activate menu */
     private static final String KEYPHRASE = "ok camera";
-    private SpeechRecognizer pocketSphinxRecognizer;
-    private static final String TAG = SpeechReconizerManager.class.getSimpleName();
-    protected AudioManager mAudioManager;
-    protected Intent mSpeechRecognizerIntent;
-    protected android.speech.SpeechRecognizer googleSpeechRecognizer;
+    private edu.cmu.pocketsphinx.SpeechRecognizer pocketSphinxRecognizer;
+    private static final String TAG = SpeechRecognizerManager.class.getSimpleName();
     private Context mContext;
 
 
-    public SpeechReconizerManager(Context context){
+    public SpeechRecognizerManager(Context context){
         this.mContext=context;
 
         initPockerSphinx();
-}
-        private void initPockerSphinx(){
+    }
+    private void initPockerSphinx(){
 
         new AsyncTask<Void, Void, Exception>() {
             @Override
             protected Exception doInBackground(Void... params) {
                 try {
-                    Assets assets = new Assets(context);
+                    Assets assets = new Assets(mContext);
 
                     //Performs the synchronization of assets in the application and external storage
                     File assetDir = assets.syncAssets();
 
 
                     //Creates a new speech recognizer builder with default configuration
-                    SpeechRecognizerSetup speechRecognizerSetup = defaultSetup();
+                    SpeechRecognizerSetup speechRecognizerSetup = SpeechRecognizerSetup.defaultSetup();
 
                     speechRecognizerSetup.setAcousticModel(new File(assetDir, "en-us-ptm"));
                     speechRecognizerSetup.setDictionary(new File(assetDir, "cmudict-en-us.dict"));
 
-                                    // To disable logging of raw audio comment out this call (takes a lot of space on the device)
-                //    speechRecognizerSetup.setRawLogDir(assetDir)
+                    // To disable logging of raw audio comment out this call (takes a lot of space on the device)
+                    //    speechRecognizerSetup.setRawLogDir(assetDir)
 
                     // Threshold to tune for keyphrase to balance between false alarms and misses
                     speechRecognizerSetup .setKeywordThreshold(1e-45f);
 
-                                    // Use context-independent phonetic search, context-dependent is too slow for mobile
+                    // Use context-independent phonetic search, context-dependent is too slow for mobile
                     speechRecognizerSetup.setBoolean("-allphone_ci", true);
 
                     //Creates a new SpeechRecognizer object based on previous set up.
@@ -141,9 +139,9 @@ public class SpeechReconizerManager  {
             @Override
             protected void onPostExecute(Exception result) {
                 if (result != null) {
-                    Toast.makeText(mContext,"Failed to init pocketSphinxRecognizer ",Toast.LENGTH_SHORT).show();
+                    Toast.makeText(mContext, "Failed to init pocketSphinxRecognizer ", Toast.LENGTH_SHORT).show();
                 } else {
-                    switchSearch(KWS_SEARCH);
+                    switchSearch(KWS_SEARCH);  
                 }
             }
         }.execute();
@@ -151,9 +149,13 @@ public class SpeechReconizerManager  {
     }
 
 
+    private void switchSearch(String searchName) {
+        pocketSphinxRecognizer.stop();
 
+        if (searchName.equals(KWS_SEARCH))
+            pocketSphinxRecognizer.startListening(searchName);
 
-}
+    }
 
 ```
 
