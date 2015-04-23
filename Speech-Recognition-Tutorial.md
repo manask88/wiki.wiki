@@ -88,7 +88,7 @@ public class SpeechRecognizerManager {
     private static final String KWS_SEARCH = "wakeup";
     /* Keyword we are looking for to activate menu */
     private static final String KEYPHRASE = "ok camera";
-    private edu.cmu.pocketsphinx.SpeechRecognizer pocketSphinxRecognizer;
+    private edu.cmu.pocketsphinx.SpeechRecognizer mPocketSphinxRecognizer;
     private static final String TAG = SpeechRecognizerManager.class.getSimpleName();
     private Context mContext;
 
@@ -126,10 +126,10 @@ public class SpeechRecognizerManager {
                     speechRecognizerSetup.setBoolean("-allphone_ci", true);
 
                     //Creates a new SpeechRecognizer object based on previous set up.
-                    pocketSphinxRecognizer=speechRecognizerSetup.getRecognizer();
+                    mPocketSphinxRecognizer=speechRecognizerSetup.getRecognizer();
 
                     // Create keyword-activation search.
-                    pocketSphinxRecognizer.addKeyphraseSearch(KWS_SEARCH, KEYPHRASE);
+                    mPocketSphinxRecognizer.addKeyphraseSearch(KWS_SEARCH, KEYPHRASE);
                 } catch (IOException e) {
                     return e;
                 }
@@ -150,10 +150,10 @@ public class SpeechRecognizerManager {
 
 
     private void switchSearch(String searchName) {
-        pocketSphinxRecognizer.stop();
+        mPocketSphinxRecognizer.stop();
 
         if (searchName.equals(KWS_SEARCH))
-            pocketSphinxRecognizer.startListening(searchName);
+            mPocketSphinxRecognizer.startListening(searchName);
 
     }
 
@@ -223,7 +223,7 @@ We created the PocketSphinxRecognitionListener class, we should also create an i
             protected Exception doInBackground(Void... params) {
                 try {
                      //...
-                    pocketSphinxRecognizer.addListener(new PocketSphinxRecognitionListener());
+                    mPocketSphinxRecognizer.addListener(new PocketSphinxRecognitionListener());
                      //...
 
 
@@ -238,14 +238,14 @@ Now that we have listeners for PocketSphinx, we should be able to test it out. L
 
 public class MainActivity extends ActionBarActivity {
 //...
-    private SpeechReconizerManager speechReconizerManager;
+    private SpeechRecognizerManager mSpeechRecognizerManager;
 
 //...
 
  protected void onCreate(Bundle savedInstanceState) {
 
         //...
-        speechReconizerManager=new SpeechReconizerManager(this);
+        mSpeechRecognizerManager=new SpeechRecognizerManager(this);
         //...
 
 
