@@ -412,6 +412,7 @@ Now, both Speech Recognition API have been set up and their listeners have been 
 
             String text = hypothesis.getHypstr();
             if (text.equals(KEYPHRASE)) {
+                Toast.makeText(mContext,"You said:"+text,Toast.LENGTH_SHORT).show();
                 mGoogleSpeechRecognizer.startListening(mSpeechRecognizerIntent);
                 mPocketSphinxRecognizer.cancel();
             }
