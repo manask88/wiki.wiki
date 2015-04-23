@@ -171,8 +171,8 @@ protected class PocketSphinxRecognitionListener implements edu.cmu.pocketsphinx.
         @Override
         public void onBeginningOfSpeech() {
         }
-        
-        
+
+
         /**
          * In partial result we get quick updates about current hypothesis. In
          * keyword spotting mode we can react here, in other modes we need to wait
@@ -188,7 +188,7 @@ protected class PocketSphinxRecognitionListener implements edu.cmu.pocketsphinx.
             if (text.equals(KEYPHRASE)) {
                 Toast.makeText(mContext,"You said:"+text,Toast.LENGTH_SHORT).show();
 
-                switchSearch(KWS_SEARCH)
+                switchSearch(KWS_SEARCH);
             }
         }
 
@@ -198,7 +198,7 @@ protected class PocketSphinxRecognitionListener implements edu.cmu.pocketsphinx.
 
         @Override
         public void onEndOfSpeech() {
-       }
+        }
 
         public void onError(Exception error) {
         }
@@ -209,8 +209,25 @@ protected class PocketSphinxRecognitionListener implements edu.cmu.pocketsphinx.
 
     }
 
+
 ```
 
+We created the PocketSphinxRecognitionListener class, we should also create an instance of it and add it to the pocketSphinxRecognizer object:
+
+```java
+
+ private void initPockerSphinx(){
+
+        new AsyncTask<Void, Void, Exception>() {
+            @Override
+            protected Exception doInBackground(Void... params) {
+                try {
+                     //...
+                    pocketSphinxRecognizer.addListener(new PocketSphinxRecognitionListener());
+                     //...
+
+
+```
 
 ##Start the SpeechRecognizer Manager
 
