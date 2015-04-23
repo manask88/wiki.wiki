@@ -268,8 +268,9 @@ Now that Pocket Sphinx is up and running we need to integrate the Google Speech 
 
 public class SpeechReconizerManager  {
 //...
-    protected android.speech.SpeechRecognizer googleSpeechRecognizer;
-
+    protected android.speech.SpeechRecognizer mGoogleSpeechRecognizer;
+    protected AudioManager mAudioManager;
+    protected Intent mSpeechRecognizerIntent;
 //...
 
    public SpeechReconizerManager(Context context){
@@ -282,7 +283,7 @@ public class SpeechReconizerManager  {
     private void initGoogleSpeechRecognizer(){
         mAudioManager = (AudioManager) mContext
                 .getSystemService(Context.AUDIO_SERVICE);
-        googleSpeechRecognizer = android.speech.SpeechRecognizer
+        mGoogleSpeechRecognizer = android.speech.SpeechRecognizer
                 .createSpeechRecognizer(mContext);
 
         mSpeechRecognizerIntent = new Intent(
