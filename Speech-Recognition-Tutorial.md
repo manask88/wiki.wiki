@@ -490,7 +490,7 @@ public class SpeechReconizerManager {
 
                 }
 
-                //sends list of workds to mOnResultListener
+                //sends list of words to mOnResultListener
                 if (mOnResultListener!=null){
                 mOnResultListener.OnResult(heard);
                 }
