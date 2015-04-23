@@ -337,7 +337,7 @@ protected class GoogleRecognitionListener implements
             if (error == android.speech.SpeechRecognizer.ERROR_SPEECH_TIMEOUT
                     || error == android.speech.SpeechRecognizer.ERROR_NO_MATCH) {
 
-            pocketSphinxRecognizer.startListening(KWS_SEARCH);
+            mPocketSphinxRecognizer.startListening(KWS_SEARCH);
 
             }
         }
@@ -379,7 +379,7 @@ protected class GoogleRecognitionListener implements
                 }
                 //do something here
             }
-            pocketSphinxRecognizer.startListening(KWS_SEARCH);
+            mPocketSphinxRecognizer.startListening(KWS_SEARCH);
 
 
         }
@@ -496,7 +496,7 @@ public class SpeechReconizerManager {
 
             }
 
-            pocketSphinxRecognizer.startListening(KWS_SEARCH);
+            mPocketSphinxRecognizer.startListening(KWS_SEARCH);
 
 
      }
