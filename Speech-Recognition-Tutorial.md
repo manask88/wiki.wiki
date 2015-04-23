@@ -450,7 +450,7 @@ However, you will notice that this process only works once. We need to restart P
 
 ##Bringing it together
 
-Currently, both recognizers are working. The keyword is recognized and after that, a voice command can be said. Now, we need the app to act upon those commands. Create a OnResultListener java interface:
+Currently, both recognizers are working. The keyword is recognized and after that, a voice command can be said. Now, we need the app to act upon those commands. Create a OnResultListener java interface in the SpeechRecognizerManager class:
 
 ```java
     public interface OnResultListener
