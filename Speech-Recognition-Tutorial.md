@@ -412,8 +412,8 @@ Now, both Speech Recognition API have been set up and their listeners have been 
 
             String text = hypothesis.getHypstr();
             if (text.equals(KEYPHRASE)) {
-                googleSpeechRecognizer.startListening(mSpeechRecognizerIntent);
-                pocketSphinxRecognizer.cancel();
+                mGoogleSpeechRecognizer.startListening(mSpeechRecognizerIntent);
+                mPocketSphinxRecognizer.cancel();
             }
         }
 
