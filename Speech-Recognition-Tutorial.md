@@ -50,19 +50,15 @@ you should be able to see the camera preview and take pictures. You will be able
 Before we continue, we need to install the Pocket Sphinx SDK to recognize the keyword.
 Get the Pocket Sphinx library dependencies. Preferably get it from my repo [here](https://github.com/manask88/PocketSphinx).
 
-Copy all the files in the same locations.
-
-Once all the files have been copied in the right place,
+Merge all the files from the PocketSphinx folder into the camera client project: all the contents in the app folder from the PocketSphinx folder should be placed in the app folder from the camera client project.
 Add this code to your grade app file (the one in the app module)
 
 ```gradle
 
-pocketsphinx-android-5prealpha-nolib.jar
-to libs folder
-
 dependencies {
+     //...
      compile files('libs/pocketsphinx-android-5prealpha-nolib.jar')
-
+     /...
 }
 
 ant.importBuild 'assets.xml'
