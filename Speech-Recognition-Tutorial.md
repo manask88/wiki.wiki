@@ -512,14 +512,14 @@ public class SpeechReconizerManager {
 ```
 
 
-The Main Activity java class should implement the SpeechReconizerManager.OnResultListener listener and write the folling code in the same class as well:
+The Main Activity java class should implement the SpeechRecognizerManager.OnResultListener listener and write the follwing code in the same class as well:
 
 ```java
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-    //...this should be inserted after SpeechReconizerManager class has been instantiated
-    speechReconizerManager.setOnResultListner(this);
+    //...this should be inserted after SpeechRecognizerManager class has been instantiated
+    mSpeechRecognizerManager.setOnResultListner(this);
     //...
 
 
