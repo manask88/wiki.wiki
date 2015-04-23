@@ -439,7 +439,7 @@ However, you will notice that this process only works once. We need to restart P
         @Override
         public void onResults(Bundle partialResults) {
  //...
-            pocketSphinxRecognizer.startListening(KWS_SEARCH);
+            mPocketSphinxRecognizer.startListening(KWS_SEARCH);
  //...
 
         }
