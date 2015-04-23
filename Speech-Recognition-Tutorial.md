@@ -162,7 +162,7 @@ public class SpeechRecognizerManager {
 
 ##Pocket Sphinx Listener
 
-With the previous code, Pocket Sphinx will already work. However, we need to tap into its events so that we are able to act on them. Let's create PocketSphinxRecognitionListener in the same SpeechRecognizer java class:
+With the previous code, Pocket Sphinx will already work. However, we need to tap into its events so that we are able to act on them. Let's create PocketSphinxRecognitionListener in the same SpeechRecognizerManager java class:
 
 
 ```java
