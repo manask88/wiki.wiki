@@ -529,7 +529,7 @@ The Main Activity java class should implement the SpeechRecognizerManager.OnResu
         for(String command:commands)
         {
             if (command.equals("take picture")){
-                mCamera.takePicture(null, null, mPicture);
+                mCamera.takePicture(null, null, mPictureCallback);
                 return;
             }
 
