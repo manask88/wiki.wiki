@@ -5,7 +5,6 @@ This tutorial will guide you through the process to create a basic app where spe
 Let's build an Android app step by step. The app will do the following:
 
 <img src="http://i.imgur.com/HLaBJhV.png" alt="Screen Demo" width="700" />
-
 1. Show a camera preview image
 2. Wait for a user to say a predefined keyword. The keyword will be recognized by the PocketSphinx Speech Recognition API.
 3. If the keyword is recognized, the Google Speech Recognition API will capture the user’s voice command.
@@ -18,7 +17,8 @@ To do this, we can organize the different components into the following objects:
 2. Google Speech Api - A cloud-based Speech Recognition. It will be triggered by Pocket Sphinx.
 3. Camera Client - Responsible to manage the phone camera: open up a preview and take pictures.
 
-POST PICTURE HERE WITH A DIAGRAM OF THE OVERALL APP ARCHITECTURE
+<img src="http://i.imgur.com/WKLGDds.png" alt="Architecture" width="700" />
+
 
 The full source code for this app can be [downloaded here](https://github.com/manask88/speechrecognitiondemoapp) for review as well.
 
@@ -30,7 +30,7 @@ Some requirements before you start the tutorial:
 1. Access to a real Android device
 2. Have Android Studio installed (Instructions and source code is directed to Android Studio)
 3. Have a Unix environment (sorry Windows users, you will have to get PocketSphinx for Windows at your own risk)
-4. Have a file manager app such as [File Manager] (https://play.google.com/store/apps/details?id=com.rhmsoft.fm&hl=en) or [ES File Explorer] (https://play.google.com/store/apps/details?id=com.estrongs.android.pop&hl=en)
+4. Have a file manager app such as [File Manager] (https://play.google.com/store/apps/details?id=com.rhmsoft.fm&hl=en) or [ES File Explorer] (https://play.google.com/store/apps/details?id=com.estrongs.android.pop&hl=en) to verify if a picture has been taken
 
 
 Get the camera client source code. It can be [downloaded here](https://github.com/manask88/cameraexample).
@@ -68,17 +68,17 @@ clean.dependsOn(clean_assets)
 ```
 
 ##Setup Microphone recording access:
-Add the proper microphone recording permissiosn to the AndroidManifest.xml within the manifest node:
+Add the proper microphone recording permission to the AndroidManifest.xml within the manifest node:
 
 ```xml
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
 
 ```
-Once you add this, Pocket Sphinx will have access to the phone's microphone and will be able to record audio. Make sure that the permissions are defined before the &lt;application&gt;...&lt;/application&gt; is declared.
+Once you add this, Pocket Sphinx will have access to the phone's microphone and will be able to record audio. Make sure that permissions are defined before the &lt;application&gt;...&lt;/application&gt; is declared.
 
 ##PocketSphinx Setup 
-Lets create a class that will manage all the Speech Recognition tasks. We will begin by setting up and created the PocketSphinx Speech Recognizer. Create a Java class called SpeechRecognizer Manage with the following code:
+Let's create a class that will manage all the Speech Recognition tasks. We will begin by setting up and creating the PocketSphinx Speech Recognizer. Create a Java class called SpeechRecognizer Manage with the following code:
 ```java
 
 public class SpeechRecognizerManager {
@@ -212,7 +212,7 @@ protected class PocketSphinxRecognitionListener implements edu.cmu.pocketsphinx.
 
 ```
 
-We created the PocketSphinxRecognitionListener class, we should also create an instance of it and add it to the pocketSphinxRecognizer object:
+We created the PocketSphinxRecognitionListener class. We should also create an instance of it and add it to the pocketSphinxRecognizer object:
 
 ```java
 
@@ -231,7 +231,7 @@ We created the PocketSphinxRecognitionListener class, we should also create an i
 
 ##Start the SpeechRecognizer Manager
 
-Now that we have listeners for PocketSphinx, we should be able to test it out. Let's write the following code in the MainActivity class
+Now that we have listeners for PocketSphinx, we should be able to test it out. Let's write the following code in the MainActivity class:
 
 ```java
 
@@ -512,7 +512,7 @@ public class SpeechReconizerManager {
 ```
 
 
-The Main Activity java class should implement the SpeechRecognizerManager.OnResultListener listener and write the follwing code in the same class as well:
+The Main Activity java class should implement the SpeechRecognizerManager.OnResultListener listener and write the following code in the same class as well:
 
 ```java
 
@@ -541,10 +541,10 @@ The Main Activity java class should implement the SpeechRecognizerManager.OnResu
 ```
 
 
-Now, if we run the app again. If we say "ok camera" and then "take picture", the camera will take a picture!
+Run the app again. If we say "ok camera" and then "take picture", the camera will take a picture!
 
 <img src="http://i.imgur.com/HLaBJhV.png" alt="Final app" width="700" />
 
-Congratulations!. You were able to create your first voice enabled app!. Now, add more cool features such as change the front to back camera, or close the app.
+Congratulations!. You were able to create your first voice enabled app!. Now, add more cool features such as changing to the front camera, or closing the app using voice.
 
 The full source code for this app can be downloaded [here](https://github.com/manask88/speechrecognitiondemoapp) for review as well.
