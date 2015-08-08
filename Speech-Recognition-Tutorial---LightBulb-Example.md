@@ -1,4 +1,4 @@
-This tutorial will guide you through the process to create a basic app where speech can be used to trigger events. In this case, we’ll build a camera app where a user can use his voice to take pictures.
+This tutorial will guide you through the process to create a basic app where speech can be used to trigger events. In this case, we’ll build a light bulb app where a user can use his voice to change the light bulb color or change its visibility.
 
 ## App
 
