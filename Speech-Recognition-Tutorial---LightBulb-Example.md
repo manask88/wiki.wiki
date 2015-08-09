@@ -18,7 +18,7 @@ To do this, we can organize the different components into the following objects:
 2. Google Speech Api - A cloud-based Speech Recognition. It will be triggered by Pocket Sphinx.
 3. Light Bulb Activity - Responsible to manage the different light bulb actions: turn the lightbulb pink, yellow, or blue and change its visibility
 
-<img src="http://i.imgur.com/WKLGDds.png" alt="Architecture" width="700" />
+<img src="http://i.imgur.com/FWpSnnP.png" alt="Architecture" width="700" />
 
 
 The full source code for this app can be [downloaded here](https://github.com/manask88/https://github.com/manask88/lightbulbdemoapp) for review as well.
@@ -249,7 +249,7 @@ Execute your app, say "ok light". You should get a Toast message.
 
 
 
-<img src="http://i.imgur.com/MIZ2qxX.png" alt="Light Bulb App Sample" width="700" />
+<img src="http://i.imgur.com/YAxBTit.png" alt="Light Bulb App Sample" width="700" />
 
 ##Google Speech API Setup
 Now that Pocket Sphinx is up and running we need to integrate the Google Speech API as well. In the SpeechRecognizer java class write the following code:
@@ -396,7 +396,7 @@ Now, both Speech Recognition API have been set up and their listeners have been 
 Now, we can start the app, say "ok light". Pocket Sphinx will trigger the Google API. After that, you can say "turn pink". You should be able to see the logs in your console.
 
 
-<img src="http://i.imgur.com/23R2MuC.png" alt="Logcat" width="1000" />
+<img src="http://i.imgur.com/UpKqNNc.png" alt="Logcat" width="1000" />
 
 However, you will notice that this process only works once. We need to restart PocketSphinx after it was stopped when we started the Google API. Write the following code:
 
@@ -509,10 +509,10 @@ The Main Activity java class should implement the SpeechRecognizerManager.OnResu
 ```
 
 
-Run the app again. If we say "ok camera" and then "take picture", the camera will take a picture!
+Run the app again. If we say "ok light" and then "turn pink", the light bulb will turn pink!
 
-<img src="http://i.imgur.com/HLaBJhV.png" alt="Final app" width="700" />
+<img src="http://i.imgur.com/y364Xlp.png" alt="Final app" width="700" />
 
-Congratulations!. You were able to create your first voice enabled app!. Now, add more cool features such as changing to the front camera, or closing the app using voice.
+Congratulations!. You were able to create your first voice enabled app!. Now, add more cool features such as changing to the light bulb to yellow or change its visibility! You could even make the light bulb meow if you are into that kind of stuff!
 
 The full source code for this app can be downloaded [here](https://github.com/manask88/speechrecognitiondemoapp) for review as well.
