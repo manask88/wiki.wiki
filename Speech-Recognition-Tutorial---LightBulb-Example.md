@@ -65,7 +65,7 @@ clean.dependsOn(clean_assets)
 
 ```
 
-##Setup Microphone recording access:
+##Setup Microphone Recording Access:
 Add the proper microphone recording permission to the AndroidManifest.xml within the manifest node:
 
 ```xml
