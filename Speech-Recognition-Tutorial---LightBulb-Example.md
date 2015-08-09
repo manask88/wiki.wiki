@@ -5,7 +5,7 @@ This tutorial will guide you through the process to create a basic app where spe
 Let's build an Android app step by step. The app will do the following:
 
 <img src="http://i.imgur.com/HLaBJhV.png" alt="Screen Demo" width="700" />
-1. Show a camera preview image
+1. Show a light bulb image
 2. Wait for a user to say a predefined keyword. The keyword will be recognized by the PocketSphinx Speech Recognition API.
 3. If the keyword is recognized, the Google Speech Recognition API will capture the user’s voice command.
 4. If the user’s voice command is recognized by the app, then the appropriate action will be taken.
@@ -15,12 +15,12 @@ To do this, we can organize the different components into the following objects:
 
 1. Pocket Sphinx Client - An on-device Speech Recognition API, it will trigger the Google Speech API
 2. Google Speech Api - A cloud-based Speech Recognition. It will be triggered by Pocket Sphinx.
-3. Camera Client - Responsible to manage the phone camera: open up a preview and take pictures.
+3. Light Bulb Activity - Responsible to manage the different light bulb actions: turn the lightbulb pink, yellow, or blue and change its visibility
 
 <img src="http://i.imgur.com/WKLGDds.png" alt="Architecture" width="700" />
 
 
-The full source code for this app can be [downloaded here](https://github.com/manask88/speechrecognitiondemoapp) for review as well.
+The full source code for this app can be [downloaded here](https://github.com/manask88/https://github.com/manask88/lightbulbdemoapp) for review as well.
 
 
 ## Tutorial
@@ -28,12 +28,11 @@ The full source code for this app can be [downloaded here](https://github.com/ma
 Some requirements before you start the tutorial:
 
 1. Access to a real Android device
-2. Have Android Studio installed (Instructions and source code is directed to Android Studio)
+2. Have Android Studio installed (Instructions and source code are directed to Android Studio)
 3. Have a Unix environment (sorry Windows users, you will have to get PocketSphinx for Windows at your own risk)
-4. Have a file manager app such as [File Manager] (https://play.google.com/store/apps/details?id=com.rhmsoft.fm&hl=en) or [ES File Explorer] (https://play.google.com/store/apps/details?id=com.estrongs.android.pop&hl=en) to verify if a picture has been taken
 
 
-Get the camera client source code. It can be [downloaded here](https://github.com/manask88/cameraexample).
+Get the Light Bulb Activity source code. It can be [downloaded here](https://github.com/manask88/lightbulbexample).
 
 Since the goal of the tutorial is not to build a camera app, but rather to add speech recognition functionality on top of it, this tutorial will not discuss about how to use the Android Camera API. If you are interested in learning how to use the Android Camera API, please check
 http://developer.android.com/guide/topics/media/camera.html.
