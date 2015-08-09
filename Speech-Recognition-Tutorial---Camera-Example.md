@@ -547,4 +547,4 @@ Run the app again. If we say "ok camera" and then "take picture", the camera wil
 
 Congratulations!. You were able to create your first voice enabled app!. Now, add more cool features such as changing to the front camera, or closing the app using voice.
 
-The full source code for this app can be downloaded [here](https://github.com/manask88/speechrecognitiondemoapp) for review as well.
+The full source code for this app can be downloaded [here](https://github.com/manask88/lightbulbdemoapp) for review as well.
