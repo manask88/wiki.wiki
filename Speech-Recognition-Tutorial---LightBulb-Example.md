@@ -18,7 +18,7 @@ To do this, we can organize the different components into the following objects:
 2. Google Speech Api - A cloud-based Speech Recognition. It will be triggered by Pocket Sphinx.
 3. Light Bulb Activity - Responsible to manage the different light bulb actions: turn the lightbulb pink, yellow, or blue and change its visibility
 
-<img src="http://i.imgur.com/FWpSnnP.png" alt="Architecture" width="700" />
+<img src="http://i.imgur.com/FWpSnnP.png" alt="Light Bulb App" width="300" />
 
 
 The full source code for this app can be [downloaded here](https://github.com/manask88/https://github.com/manask88/lightbulbdemoapp) for review as well.
@@ -39,7 +39,7 @@ Once you get the Light Bulb App  source code, please open it up on Android Studi
 
 As soon as you run the build and open the app in your phone, you should get the following screen: 
 
-<img src="http://i.imgur.com/WKLGDds.png" alt="Light Bulb App" width="300" />
+<img src="http://i.imgur.com/WKLGDds.png" alt="Architecture" width="700" />
 
 
 ##Install Library Dependencies
