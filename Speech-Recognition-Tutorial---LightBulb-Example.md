@@ -6,8 +6,11 @@ Let's build an Android app step by step. The app will do the following:
 
 <img src="http://i.imgur.com/HLaBJhV.png" alt="Screen Demo" width="700" />
 1. Show a light bulb image
+
 2. Wait for a user to say a predefined keyword. The keyword will be recognized by the PocketSphinx Speech Recognition API.
+
 3. If the keyword is recognized, the Google Speech Recognition API will capture the user’s voice command.
+
 4. If the user’s voice command is recognized by the app, then the appropriate action will be taken.
 
 
