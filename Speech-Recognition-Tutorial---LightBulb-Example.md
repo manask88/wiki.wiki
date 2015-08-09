@@ -39,7 +39,7 @@ Once you get the Light Bulb App  source code, please open it up on Android Studi
 
 As soon as you run the build and open the app in your phone, you should get the following screen: 
 
-<img src="http://i.imgur.com/WKLGDds.png" alt="Architecture" width="700" />
+<img src="http://i.imgur.com/WKLGDds.png" alt="Light Bulb App" width="300" />
 
 
 ##Install Library Dependencies
@@ -249,7 +249,7 @@ Execute your app, say "ok light". You should get a Toast message.
 
 
 
-<img src="http://i.imgur.com/YAxBTit.png" alt="Light Bulb App Sample" width="700" />
+<img src="http://i.imgur.com/YAxBTit.png" alt="Light Bulb App Sample" width="300" />
 
 ##Google Speech API Setup
 Now that Pocket Sphinx is up and running we need to integrate the Google Speech API as well. In the SpeechRecognizer java class write the following code:
@@ -396,7 +396,7 @@ Now, both Speech Recognition API have been set up and their listeners have been 
 Now, we can start the app, say "ok light". Pocket Sphinx will trigger the Google API. After that, you can say "turn pink". You should be able to see the logs in your console.
 
 
-<img src="http://i.imgur.com/UpKqNNc.png" alt="Logcat" width="1000" />
+<img src="http://i.imgur.com/UpKqNNc.png" alt="Logcat" width="800" />
 
 However, you will notice that this process only works once. We need to restart PocketSphinx after it was stopped when we started the Google API. Write the following code:
 
@@ -511,7 +511,7 @@ The Main Activity java class should implement the SpeechRecognizerManager.OnResu
 
 Run the app again. If we say "ok light" and then "turn pink", the light bulb will turn pink!
 
-<img src="http://i.imgur.com/y364Xlp.png" alt="Final app" width="700" />
+<img src="http://i.imgur.com/y364Xlp.png" alt="Final app" width="300" />
 
 Congratulations!. You were able to create your first voice enabled app!. Now, add more cool features such as changing to the light bulb to yellow or change its visibility! You could even make the light bulb meow if you are into that kind of stuff!
 
