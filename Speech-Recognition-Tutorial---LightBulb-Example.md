@@ -21,7 +21,7 @@ To do this, we can organize the different components into the following objects:
 <img src="http://i.imgur.com/FWpSnnP.png" alt="Light Bulb App" width="300" />
 
 
-The full source code for this app can be [downloaded here](https://github.com/manask88/https://github.com/manask88/lightbulbdemoapp) for review as well.
+The full source code for this app can be [downloaded here](https://github.com/manask88/lightbulbdemoapp) for review as well.
 
 
 ## Tutorial
