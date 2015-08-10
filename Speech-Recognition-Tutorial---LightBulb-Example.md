@@ -404,7 +404,7 @@ However, you will notice that this process only works once. We need to restart P
             android.speech.RecognitionListener {
 
         @Override
-        public void onResults(Bundle partialResults) {
+        public void onResults(Bundle results) {
  //...
             mPocketSphinxRecognizer.startListening(KWS_SEARCH);
  //...
