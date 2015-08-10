@@ -332,14 +332,12 @@ protected class GoogleRecognitionListener implements
 
         }
         @Override
-        public void onResults(Bundle partialResults) {
-            if ((partialResults != null)
-                    && partialResults
-                    .containsKey(android.speech.SpeechRecognizer.RESULTS_RECOGNITION)) {
-                ArrayList<String> heard = partialResults
-                        .getStringArrayList(android.speech.SpeechRecognizer.RESULTS_RECOGNITION);
-                float[] scores = partialResults
-                        .getFloatArray(android.speech.SpeechRecognizer.CONFIDENCE_SCORES);
+        public void onResults(Bundle results) {
+            if ((results != null)
+                    && results.containsKey(android.speech.SpeechRecognizer.RESULTS_RECOGNITION)) {
+                ArrayList<String> heard = 
+                          results.getStringArrayList(android.speech.SpeechRecognizer.RESULTS_RECOGNITION);
+                float[] scores = results.getFloatArray(android.speech.SpeechRecognizer.CONFIDENCE_SCORES);
 
                 for (int i = 0; i < heard.size(); i++) {
                     Log.d(TAG, "onResultsheard:" + heard.get(i)
