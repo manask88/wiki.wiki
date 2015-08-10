@@ -515,4 +515,4 @@ Run the app again. If we say "ok light" and then "turn pink", the light bulb wil
 
 Congratulations!. You were able to create your first voice enabled app!. Now, add more cool features such as changing to the light bulb to yellow or change its visibility! You could even make the light bulb meow if you are into that kind of stuff!
 
-The full source code for this app can be downloaded [here](https://github.com/manask88/speechrecognitiondemoapp) for review as well.
+The full source code for this app can be downloaded [here](https://github.com/manask88/lightbulbdemoapp) for review as well.
